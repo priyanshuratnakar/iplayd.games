@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
+import { Analytics } from '@vercel/analytics/react'
 
 const ASSETS = '/assets'
 
@@ -366,6 +367,7 @@ export default function App() {
       <Hero />
       <About />
       <Footer />
+      <Analytics />
     </div>
   )
 }
