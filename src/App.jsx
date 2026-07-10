@@ -4,10 +4,6 @@ import { Analytics } from '@vercel/analytics/react'
 
 const ASSETS = '/assets'
 
-const WAITLIST_FORM_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSd46otCELvH__sjB9vhdTv-silgVNgd78SzikJEe3AB0FtPmA/formResponse'
-const WAITLIST_EMAIL_FIELD = 'entry.332217762'
-
 // Exact tile placement from the Figma hero background container (19:3843, 1920x1200 canvas).
 // x/y are the wrapper positions; sq marks the square tiles (383.9^2), others are 409.5x454.25.
 const HERO_TILES = [
@@ -250,12 +246,12 @@ function SubscribeForm() {
     if (form.elements.nickname.value) return // honeypot: silently drop bots
     setStatus('sending')
     try {
-      await fetch(WAITLIST_FORM_URL, {
+      const res = await fetch('/api/waitlist', {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ [WAITLIST_EMAIL_FIELD]: email }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
       })
+      if (!res.ok) throw new Error('waitlist signup failed')
       setStatus('success')
     } catch {
       setStatus('error')
@@ -345,10 +341,16 @@ function Footer() {
             </ul>
           </div>
         </div>
-        <div className="flex items-center justify-between border-t border-black/10 py-8">
+        <div className="flex flex-col gap-4 border-t border-black/10 py-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[15px] font-medium leading-[16px] tracking-[-0.539px] text-black/70">
             © iPLAYD 2026 All Right Reserved
           </p>
+          <a
+            href="/privacy.html"
+            className="text-[15px] font-medium leading-[16px] tracking-[-0.539px] text-black/70 transition-opacity hover:opacity-60"
+          >
+            Privacy Policy
+          </a>
         </div>
       </div>
     </footer>
