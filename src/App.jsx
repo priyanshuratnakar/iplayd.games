@@ -91,11 +91,11 @@ function Header() {
       <div className="mx-4 mt-4 flex h-[64px] items-center justify-between rounded-full bg-white/5 pl-6 pr-3 backdrop-blur-[5px] sm:mx-6 sm:mt-5 sm:h-[84px] sm:pl-[50px] sm:pr-[21px]">
         <a href="#" className="flex items-center gap-3 sm:gap-4">
           <img
-            src={`${ASSETS}/logo.png`}
+            src={`${ASSETS}/logo.svg`}
             alt="iPlayd logo"
-            className="size-9 sm:size-[46px]"
+            className="size-8 sm:size-[42px]"
           />
-          <span className="font-logo text-[26px] font-medium tracking-[-1.08px] text-white sm:text-[36px]">
+          <span className="font-logo text-[22px] font-normal tracking-[-0.12em] text-white sm:text-[32px]">
             iPlayd
           </span>
         </a>
