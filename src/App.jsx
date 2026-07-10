@@ -243,12 +243,6 @@ function shareOnX() {
 function SubscribeForm() {
   const [status, setStatus] = useState('idle')
 
-  useEffect(() => {
-    if (status !== 'success') return
-    const timer = setTimeout(shareOnX, 2000)
-    return () => clearTimeout(timer)
-  }, [status])
-
   const handleSubmit = async (e) => {
     e.preventDefault()
     const form = e.currentTarget
