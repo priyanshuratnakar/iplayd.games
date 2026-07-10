@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
+import { Analytics } from '@vercel/analytics/react'
 
 const ASSETS = '/assets'
 
@@ -227,18 +228,13 @@ function About() {
   )
 }
 
-const SHARE_TWEETS = [
-  "Just waitlisted for @iplayd by @0xratnakar - the letterboxd for gamers. can't wait!",
-  'Just joined the @iplayd waitlist by @0xratnakar — the letterboxd for gamers. LFG 🎮',
-  "Signed up for @iplayd by @0xratnakar. finally, a letterboxd for gamers. can't wait!",
-  'On the @iplayd waitlist 🎮 the letterboxd for gamers, built by @0xratnakar. join me!',
-  "Just got on the @iplayd waitlist by @0xratnakar — track, rate & discover games. can't wait!",
-]
+const SHARE_TWEET = `just joined the waitlist @iplayd by @0xratnakar
+
+join here : https://www.iplayd.games/`
 
 function shareOnX() {
-  const text = SHARE_TWEETS[Math.floor(Math.random() * SHARE_TWEETS.length)]
   window.open(
-    `https://x.com/intent/post?text=${encodeURIComponent(text)}`,
+    `https://x.com/intent/post?text=${encodeURIComponent(SHARE_TWEET)}`,
     '_blank',
     'noopener,noreferrer',
   )
@@ -246,6 +242,12 @@ function shareOnX() {
 
 function SubscribeForm() {
   const [status, setStatus] = useState('idle')
+
+  useEffect(() => {
+    if (status !== 'success') return
+    const timer = setTimeout(shareOnX, 2000)
+    return () => clearTimeout(timer)
+  }, [status])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -366,6 +368,7 @@ export default function App() {
       <Hero />
       <About />
       <Footer />
+      <Analytics />
     </div>
   )
 }
