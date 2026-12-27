@@ -6,46 +6,79 @@ const ASSETS = '/assets'
 
 // Exact tile placement from the Figma hero background container (19:3843, 1920x1200 canvas).
 // x/y are the wrapper positions; sq marks the square tiles (383.9^2), others are 409.5x454.25.
+// Tiles use only iPlayd's own artwork and logo: no third-party covers or platform logos.
 const HERO_TILES = [
-  { x: 10.85, y: -384.11, img: 'hero-14' },
-  { x: -98.41, y: -13.55, img: 'img-01', sq: true },
-  { x: -233.28, y: 286.65, img: 'hero-07' },
-  { x: -368.16, y: 657.22, img: 'hero-09' },
-  { x: 345.2, y: -368.67, img: 'hero-03' },
-  { x: 235.94, y: 1.89, img: 'img-02', sq: true },
-  { x: 101.07, y: 302.1, img: 'first-light' },
-  { x: -33.81, y: 672.66, img: 'spiderman' },
-  { x: -168.68, y: 1043.22, img: 'hero-11' },
-  { x: 577.11, y: -71.77, img: 'img-03' },
-  { x: 467.85, y: 298.79, img: 'img-04', sq: true },
-  { x: 332.98, y: 598.99, img: 'hero-07' },
-  { x: 198.1, y: 969.55, img: 'img-05' },
-  { x: 979.76, y: -243.96, img: 'img-06' },
-  { x: 870.49, y: 126.6, img: 'img-07', sq: true },
-  { x: 735.62, y: 426.8, img: 'hero-08' },
-  { x: 600.75, y: 797.37, img: 'img-08' },
-  { x: 465.87, y: 1167.93, img: 'hero-03' },
-  { x: 1346.54, y: -317.61, img: 'hero-03' },
-  { x: 1211.66, y: 52.95, img: 'img-09' },
-  { x: 1102.4, y: 423.51, img: 'img-10', sq: true },
-  { x: 967.52, y: 723.71, img: 'img-11' },
-  { x: 832.65, y: 1094.27, img: 'hero-10' },
-  { x: 1680.89, y: -302.17, img: 'hero-04' },
-  { x: 1546.01, y: 68.39, img: 'img-12' },
-  { x: 1436.75, y: 438.95, img: 'img-13', sq: true },
-  { x: 1301.88, y: 739.16, img: 'img-14' },
-  { x: 1167, y: 1109.72, img: 'hero-07' },
-  { x: 1912.8, y: -5.28, img: 'hero-05' },
-  { x: 1777.92, y: 365.29, img: 'img-13' },
-  { x: 1668.66, y: 735.85, img: 'img-15', sq: true },
-  { x: 1533.79, y: 1036.05, img: 'first-light' },
+  { x: 10.85, y: -384.11, tile: 'track' },
+  { x: -98.41, y: -13.55, tile: 'mark', sq: true },
+  { x: -233.28, y: 286.65, tile: 'review' },
+  { x: -368.16, y: 657.22, tile: 'red' },
+  { x: 345.2, y: -368.67, tile: 'community' },
+  { x: 235.94, y: 1.89, tile: 'review', sq: true },
+  { x: 101.07, y: 302.1, tile: 'track' },
+  { x: -33.81, y: 672.66, tile: 'community' },
+  { x: -168.68, y: 1043.22, tile: 'mark' },
+  { x: 577.11, y: -71.77, tile: 'red' },
+  { x: 467.85, y: 298.79, tile: 'track', sq: true },
+  { x: 332.98, y: 598.99, tile: 'review' },
+  { x: 198.1, y: 969.55, tile: 'community' },
+  { x: 979.76, y: -243.96, tile: 'mark' },
+  { x: 870.49, y: 126.6, tile: 'review', sq: true },
+  { x: 735.62, y: 426.8, tile: 'community' },
+  { x: 600.75, y: 797.37, tile: 'track' },
+  { x: 465.87, y: 1167.93, tile: 'review' },
+  { x: 1346.54, y: -317.61, tile: 'community' },
+  { x: 1211.66, y: 52.95, tile: 'mark' },
+  { x: 1102.4, y: 423.51, tile: 'red', sq: true },
+  { x: 967.52, y: 723.71, tile: 'track' },
+  { x: 832.65, y: 1094.27, tile: 'red' },
+  { x: 1680.89, y: -302.17, tile: 'review' },
+  { x: 1546.01, y: 68.39, tile: 'community' },
+  { x: 1436.75, y: 438.95, tile: 'track', sq: true },
+  { x: 1301.88, y: 739.16, tile: 'mark' },
+  { x: 1167, y: 1109.72, tile: 'red' },
+  { x: 1912.8, y: -5.28, tile: 'track' },
+  { x: 1777.92, y: 365.29, tile: 'review' },
+  { x: 1668.66, y: 735.85, tile: 'community', sq: true },
+  { x: 1533.79, y: 1036.05, tile: 'mark' },
 ]
+
+const TILE_ART = {
+  track: 'feature-track.jpg',
+  review: 'feature-review.jpg',
+  community: 'feature-community.jpg',
+}
+
+function CollageTile({ tile }) {
+  if (tile === 'red') {
+    return (
+      <div className="flex size-full items-center justify-center bg-brand">
+        <span className="font-logo text-[34px] tracking-[-0.12em] text-white">iPlayd</span>
+      </div>
+    )
+  }
+  if (tile === 'mark') {
+    return (
+      <div className="flex size-full items-center justify-center bg-[#1c1c1c]">
+        <img src={`${ASSETS}/logo.svg`} alt="" className="w-[38%]" />
+      </div>
+    )
+  }
+  return (
+    <div className="size-full bg-[#1c1c1c]">
+      <img
+        src={`${ASSETS}/${TILE_ART[tile]}`}
+        alt=""
+        className="size-full object-cover mix-blend-screen"
+      />
+    </div>
+  )
+}
 
 const FEATURES = [
   {
     title: 'Track',
     description:
-      'Every game you play, synced automatically across playstation, xbox, and steam. one library, always up to date.',
+      'Every game you play, across console and pc, in one place. one library, always up to date.',
     image: 'feature-track.jpg',
     className: 'bg-white text-black',
   },
@@ -64,6 +97,8 @@ const FEATURES = [
     className: 'bg-brand text-white',
   },
 ]
+
+const CONTACT_EMAIL = 'priyanshu@ratnakar.xyz'
 
 const SOCIAL_LINKS = [
   { label: 'X', href: 'https://x.com/iplayd' },
@@ -129,7 +164,7 @@ function HeroCollage() {
         style={{ transform: `translate(-50%, -50%) scale(${scale * 1.04})` }}
       >
         <div className="animate-collage-drift absolute inset-0">
-          {HERO_TILES.map(({ x, y, img, sq }, i) => (
+          {HERO_TILES.map(({ x, y, tile, sq }, i) => (
           <div
             key={i}
             className="absolute flex items-center justify-center"
@@ -145,7 +180,7 @@ function HeroCollage() {
                 className="overflow-hidden"
                 style={{ width: 299.52, height: sq ? 299.52 : 374.39 }}
               >
-                <img src={`${ASSETS}/hero/${img}.png`} alt="" className="size-full object-cover" />
+                <CollageTile tile={tile} />
               </div>
             </div>
           </div>
@@ -351,6 +386,22 @@ function Footer() {
           >
             Privacy Policy
           </a>
+        </div>
+        <div className="border-t border-black/10 py-8 text-[14px] font-medium leading-[21px] tracking-[-0.3px] text-black/60">
+          <p>
+            iPlayd is built and run by{' '}
+            <a href="https://ratnakar.xyz" target="_blank" rel="noreferrer" className="text-black underline underline-offset-2">
+              Priyanshu Ratnakar
+            </a>
+            . Contact:{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-black underline underline-offset-2">
+              {CONTACT_EMAIL}
+            </a>
+          </p>
+          <p className="mt-2 max-w-[760px]">
+            iPlayd is an independent project. It is not affiliated with, endorsed by or sponsored by any
+            game publisher or platform. Game names and trademarks belong to their owners.
+          </p>
         </div>
       </div>
     </footer>
