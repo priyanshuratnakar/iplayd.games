@@ -4,15 +4,15 @@
 
 **letterboxd for gamers.** track what you play, rate it, build collections, and find your next favorite.
 
-### [join the waitlist →](https://www.iplayd.games)
+### [start playing →](https://app.iplayd.games)
 
-## what we're building
+## what it does
 
 - **track.** every game you play, synced from PlayStation, Xbox and Steam into one library
 - **review.** log what you finish, rate it, write a quick take
 - **community.** see what your friends are playing and find your next favorite before it blows up
 
-this repo is the landing page and waitlist. the app isn't public yet.
+the app is live at [app.iplayd.games](https://app.iplayd.games). this repo is the landing page.
 
 ## run it
 
