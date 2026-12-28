@@ -99,6 +99,7 @@ const FEATURES = [
 ]
 
 const CONTACT_EMAIL = 'priyanshu@ratnakar.xyz'
+const APP_URL = 'https://app.iplayd.games'
 
 const SOCIAL_LINKS = [
   { label: 'X', href: 'https://x.com/iplayd' },
@@ -131,10 +132,10 @@ function Header() {
           </span>
         </a>
         <a
-          href="#subscribe"
+          href={APP_URL}
           className="flex h-[42px] items-center gap-3.5 rounded-full bg-brand px-5 text-[15px] font-medium text-white transition-colors hover:bg-[#b50000] sm:px-[30px] sm:text-[17.8px]"
         >
-          Join Waitlist
+          Open iPlayd
           <ArrowIcon className="size-[15px] sm:size-[18px]" />
         </a>
       </div>
@@ -259,96 +260,23 @@ function About() {
   )
 }
 
-const SHARE_TWEET = `just joined the waitlist @iplayd by @0xratnakar
-
-join here : https://www.iplayd.games/`
-
-function shareOnX() {
-  window.open(
-    `https://x.com/intent/post?text=${encodeURIComponent(SHARE_TWEET)}`,
-    '_blank',
-    'noopener,noreferrer',
-  )
-}
-
-function SubscribeForm() {
-  const [status, setStatus] = useState('idle')
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    const form = e.currentTarget
-    const email = form.elements.email.value.trim()
-    if (form.elements.nickname.value) return // honeypot: silently drop bots
-    setStatus('sending')
-    try {
-      const res = await fetch('/api/waitlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      })
-      if (!res.ok) throw new Error('waitlist signup failed')
-      setStatus('success')
-    } catch {
-      setStatus('error')
-    }
-  }
-
+function OpenApp() {
   return (
-    <form id="subscribe" className="w-full max-w-[611px] scroll-mt-32" onSubmit={handleSubmit}>
+    <div id="open" className="w-full max-w-[611px] scroll-mt-32">
       <h2 className="text-[26px] font-medium leading-[36px] tracking-[-0.539px] text-black sm:text-[32px]">
-        {status === 'success' ? 'Yayy, you did it' : 'Join waitlist today'}
+        iPlayd is live
       </h2>
-      {status === 'success' ? (
-        <>
-          <p className="mt-5 text-[18px] font-medium tracking-[-0.539px] text-black">
-            see you at launch, share with your friends.
-          </p>
-          <button
-            type="button"
-            onClick={shareOnX}
-            className="mt-5 flex h-[42px] items-center gap-3.5 rounded-full bg-black px-[30px] text-[17.8px] font-medium tracking-[-0.539px] text-white transition-colors hover:bg-neutral-700"
-          >
-            Share on X
-            <ArrowIcon />
-          </button>
-        </>
-      ) : (
-        <>
-          <div className="mt-5 h-[64px] w-full max-w-[459px] rounded-[18px] border border-black/60 sm:h-[76px]">
-            <input
-              type="email"
-              name="email"
-              required
-              pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"
-              title="Please enter a valid email address"
-              placeholder="Enter Email"
-              className="size-full rounded-[18px] bg-transparent px-[25px] text-[18px] font-medium text-black outline-none placeholder:text-black/60 focus:ring-2 focus:ring-brand/40"
-            />
-          </div>
-          <input
-            type="text"
-            name="nickname"
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            className="hidden"
-          />
-          <button
-            type="submit"
-            disabled={status === 'sending'}
-            className="mt-5 flex h-[42px] items-center gap-3.5 rounded-full bg-brand px-[30px] text-[17.8px] font-medium tracking-[-0.539px] text-white transition-colors hover:bg-[#b50000] disabled:opacity-60"
-          >
-            {status === 'sending' ? 'Joining…' : 'Join Waitlist'}
-            <ArrowIcon />
-          </button>
-          {status === 'error' && (
-            <p className="mt-3 text-[15px] font-medium text-brand">
-              Something went wrong — please try again.
-            </p>
-          )}
-        </>
-      )}
-    </form>
+      <p className="mt-5 max-w-[459px] text-[18px] font-medium leading-[24px] tracking-[-0.539px] text-black/70">
+        Create your account and start logging what you play.
+      </p>
+      <a
+        href={APP_URL}
+        className="mt-5 inline-flex h-[42px] items-center gap-3.5 rounded-full bg-brand px-[30px] text-[17.8px] font-medium tracking-[-0.539px] text-white transition-colors hover:bg-[#b50000]"
+      >
+        Open iPlayd
+        <ArrowIcon />
+      </a>
+    </div>
   )
 }
 
@@ -357,7 +285,7 @@ function Footer() {
     <footer className="bg-white">
       <div className="mx-auto w-full max-w-[1222px] px-6 sm:px-10 xl:px-0">
         <div className="flex flex-col gap-14 py-[80px] lg:flex-row lg:items-start lg:justify-between lg:py-[120px]">
-          <SubscribeForm />
+          <OpenApp />
           <div className="shrink-0 lg:text-right">
             <p className="text-[20px] font-medium tracking-[-0.539px] text-black/60">Socials</p>
             <ul className="mt-4 flex gap-8 lg:mt-5 lg:flex-col lg:items-end lg:gap-3">
